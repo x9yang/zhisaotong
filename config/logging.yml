@@ -1,0 +1,11 @@
+# 控制台只展示需要关注的异常；完整排查信息仍写入 logs/ 文件夹。
+console_level: WARNING
+file_level: DEBUG
+# 降低 Uvicorn、HTTP 客户端、LangChain 等第三方库的正常运行输出。
+third_party_level: WARNING
+# 文件日志使用一行一条 JSON，便于按字段检索。
+file_format: json
+# 每天凌晨轮转一个新文件，保留最近 14 份历史日志。
+rotation_when: midnight
+rotation_interval: 1
+backup_count: 14

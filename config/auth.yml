@@ -1,0 +1,8 @@
+# 认证配置
+jwt_secret: "${JWT_SECRET}"
+jwt_expire_hours: 24
+
+# GitHub OAuth
+github_client_id: "${GITHUB_CLIENT_ID}"
+github_client_secret: "${GITHUB_CLIENT_SECRET}"
+github_redirect_uri: "${GITHUB_REDIRECT_URI}"

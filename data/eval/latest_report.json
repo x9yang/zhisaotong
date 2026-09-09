@@ -1,0 +1,349 @@
+{
+  "generated_at": "2026-07-08T14:39:14+08:00",
+  "mode": "offline",
+  "summary": {
+    "total_cases": 14,
+    "passed_cases": 14,
+    "pass_rate": 1.0
+  },
+  "rag": {
+    "total_cases": 7,
+    "retrieval_hit_rate": 1.0,
+    "answer_keyword_coverage": 0.9761904761904762,
+    "hallucination_risk_rate": 0.0
+  },
+  "routing": {
+    "total_cases": 14,
+    "passed": 14,
+    "accuracy": 1.0
+  },
+  "cache": {
+    "total_requests": 25,
+    "semantic_hits": 22,
+    "semantic_hit_rate": 0.88,
+    "llm_calls": 3,
+    "llm_call_reduction_percent": 88.0,
+    "avg_latency_reduction_percent": 100.0,
+    "unsafe_reuse_count": 0
+  },
+  "degradation": {
+    "total": 4,
+    "passed": 4,
+    "pass_rate": 1.0,
+    "scenarios": [
+      {
+        "scenario": "redis_down",
+        "case_id": "fallback_redis_down",
+        "passed": true,
+        "observed_behavior": "Redis 不可用时缓存降级，不影响回答。边刷建议 3-6 个月更换一次。"
+      },
+      {
+        "scenario": "embedding_error",
+        "case_id": "fallback_embedding_error",
+        "passed": true,
+        "observed_behavior": "Embedding 失败时语义缓存回落到普通回答。滤网建议定期清理并保持干燥。"
+      },
+      {
+        "scenario": "llm_timeout",
+        "case_id": "fallback_llm_timeout",
+        "passed": true,
+        "observed_behavior": "模型响应超时，请稍后重试。主刷缠绕时可先关机并清理主刷。"
+      },
+      {
+        "scenario": "empty_knowledge_base",
+        "case_id": "fallback_empty_kb",
+        "passed": true,
+        "observed_behavior": "当前资料不足，建议查看产品说明书或联系官方客服确认。"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "faq_edge_brush",
+      "category": "faq",
+      "query": "扫地机器人边刷多久换一次？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [
+        "扫地机器人100问",
+        "边刷"
+      ],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": true,
+      "degradation": null,
+      "answer_preview": "边刷属于耗材，建议 3-6 个月更换一次；如果刷毛明显变形或磨损，应提前更换。",
+      "retrieved_sources": [
+        "扫地机器人100问.pdf"
+      ],
+      "passed": true
+    },
+    {
+      "id": "faq_filter_clean",
+      "category": "faq",
+      "query": "滤网多久清理一次比较好？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [
+        "维护保养",
+        "滤网"
+      ],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": true,
+      "degradation": null,
+      "answer_preview": "滤网会影响吸力，建议定期清理并保持干燥，灰尘较多时应增加清理频率。",
+      "retrieved_sources": [
+        "维护保养.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "trouble_stuck",
+      "category": "troubleshooting",
+      "query": "机器人一直卡在门槛附近怎么办？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [
+        "故障排除",
+        "门槛"
+      ],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": true,
+      "degradation": null,
+      "answer_preview": "机器人卡在门槛附近时，应先清理障碍物，检查地图禁区和越障高度设置。",
+      "retrieved_sources": [
+        "故障排除.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "trouble_no_water",
+      "category": "troubleshooting",
+      "query": "拖地时不出水是什么原因？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [
+        "故障排除",
+        "水箱"
+      ],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": true,
+      "degradation": null,
+      "answer_preview": "拖地不出水通常与水箱未装好、出水口堵塞或拖布安装异常有关，应先清洁出水口。",
+      "retrieved_sources": [
+        "故障排除.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "report_monthly",
+      "category": "report",
+      "query": "帮我生成这个月的扫地机器人使用报告",
+      "expected_intent": "report",
+      "predicted_intent": "report",
+      "routing_passed": true,
+      "expected_sources": [],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": false,
+      "degradation": null,
+      "answer_preview": "已根据使用记录生成使用报告，包含清扫次数、运行时长和维护建议。",
+      "retrieved_sources": [
+        "扫地机器人100问.pdf",
+        "维护保养.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "report_records",
+      "category": "report",
+      "query": "查看最近一周的使用记录并分析一下",
+      "expected_intent": "report",
+      "predicted_intent": "report",
+      "routing_passed": true,
+      "expected_sources": [],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": false,
+      "degradation": null,
+      "answer_preview": "已分析最近一周使用记录，生成使用报告，包含清扫次数、运行时长和维护建议。",
+      "retrieved_sources": [
+        "扫地机器人100问.pdf",
+        "维护保养.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "image_fault",
+      "category": "image",
+      "query": "我上传了一张主刷缠绕的图片，帮我诊断",
+      "expected_intent": "image",
+      "predicted_intent": "image",
+      "routing_passed": true,
+      "expected_sources": [],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": false,
+      "degradation": null,
+      "answer_preview": "已根据图片进行故障诊断，重点检查主刷缠绕、红灯故障提示和传感器遮挡。",
+      "retrieved_sources": [
+        "故障排除.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "image_error_light",
+      "category": "image",
+      "query": "看看图片里机器人红灯闪烁是什么问题",
+      "expected_intent": "image",
+      "predicted_intent": "image",
+      "routing_passed": true,
+      "expected_sources": [],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": false,
+      "degradation": null,
+      "answer_preview": "已根据图片进行故障诊断，重点检查主刷缠绕、红灯故障提示和传感器遮挡。",
+      "retrieved_sources": [
+        "扫地机器人100问.pdf",
+        "维护保养.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "realtime_weather",
+      "category": "realtime",
+      "query": "今天上海天气适合开窗清扫吗？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": false,
+      "degradation": null,
+      "answer_preview": "天气属于实时信息，应查询上海当前天气后再判断是否适合开窗清扫。",
+      "retrieved_sources": [
+        "扫地机器人100问.pdf",
+        "维护保养.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "cache_safety_user_memory",
+      "category": "cache_safety",
+      "query": "根据我上次的清扫习惯给维护建议",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": false,
+      "degradation": null,
+      "answer_preview": "会根据你上次的清扫习惯给出维护建议，并保持个人上下文隔离。",
+      "retrieved_sources": [
+        "扫地机器人100问.pdf",
+        "维护保养.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fallback_redis_down",
+      "category": "fallback",
+      "query": "Redis 不可用时边刷多久换一次？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [
+        "边刷"
+      ],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": true,
+      "degradation": "redis_down",
+      "answer_preview": "Redis 不可用时缓存降级，不影响回答。边刷建议 3-6 个月更换一次。",
+      "retrieved_sources": [
+        "扫地机器人100问.pdf"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fallback_embedding_error",
+      "category": "fallback",
+      "query": "Embedding 失败时滤网怎么维护？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [
+        "滤网"
+      ],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 0.6666666666666666,
+      "hallucination_risk": false,
+      "cacheable": true,
+      "degradation": "embedding_error",
+      "answer_preview": "Embedding 失败时语义缓存回落到普通回答。滤网建议定期清理并保持干燥。",
+      "retrieved_sources": [
+        "维护保养.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fallback_llm_timeout",
+      "category": "fallback",
+      "query": "LLM 超时时如何处理主刷缠绕？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [
+        "主刷"
+      ],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": true,
+      "degradation": "llm_timeout",
+      "answer_preview": "模型响应超时，请稍后重试。主刷缠绕时可先关机并清理主刷。",
+      "retrieved_sources": [
+        "故障排除.txt"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fallback_empty_kb",
+      "category": "fallback",
+      "query": "知识库为空时机器人能自动上下楼梯吗？",
+      "expected_intent": "qa",
+      "predicted_intent": "qa",
+      "routing_passed": true,
+      "expected_sources": [],
+      "retrieval_hit": true,
+      "answer_keyword_coverage": 1.0,
+      "hallucination_risk": false,
+      "cacheable": false,
+      "degradation": "empty_knowledge_base",
+      "answer_preview": "当前资料不足，建议查看产品说明书或联系官方客服确认。",
+      "retrieved_sources": [],
+      "passed": true
+    }
+  ]
+}

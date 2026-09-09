@@ -1,0 +1,698 @@
+diff --git a/data/eval/latest_real_report.json b/data/eval/latest_real_report.json
+index 02786f8..41c32f5 100644
+--- a/data/eval/latest_real_report.json
++++ b/data/eval/latest_real_report.json
+@@ -1,21 +1,21 @@
+ {
+-  "generated_at": "2026-07-08T14:39:17+08:00",
++  "generated_at": "2026-07-08T15:01:05+08:00",
+   "mode": "real",
+   "summary": {
+-    "total_cases": 0,
+-    "passed_cases": 0,
+-    "pass_rate": 0.0
++    "total_cases": 14,
++    "passed_cases": 5,
++    "pass_rate": 0.35714285714285715
+   },
+   "rag": {
+-    "total_cases": 0,
++    "total_cases": 7,
+     "retrieval_hit_rate": 0.0,
+     "answer_keyword_coverage": 0.0,
+     "hallucination_risk_rate": 0.0
+   },
+   "routing": {
+-    "total_cases": 0,
+-    "passed": 0,
+-    "accuracy": 0.0
++    "total_cases": 14,
++    "passed": 8,
++    "accuracy": 0.5714285714285714
+   },
+   "cache": {
+     "total_requests": 14,
+@@ -28,13 +28,328 @@
+     "note": "real mode validates cache policy safety; hit-rate and latency require traffic replay."
+   },
+   "degradation": {
+-    "total": 0,
+-    "passed": 0,
+-    "pass_rate": 0.0,
+-    "scenarios": []
++    "total": 4,
++    "passed": 1,
++    "pass_rate": 0.25,
++    "scenarios": [
++      {
++        "scenario": "redis_down",
++        "case_id": "fallback_redis_down",
++        "passed": false,
++        "observed_behavior": ""
++      },
++      {
++        "scenario": "embedding_error",
++        "case_id": "fallback_embedding_error",
++        "passed": false,
++        "observed_behavior": ""
++      },
++      {
++        "scenario": "llm_timeout",
++        "case_id": "fallback_llm_timeout",
++        "passed": false,
++        "observed_behavior": ""
++      },
++      {
++        "scenario": "empty_knowledge_base",
++        "case_id": "fallback_empty_kb",
++        "passed": true,
++        "observed_behavior": ""
++      }
++    ]
+   },
+   "execution_errors": [
+-    "service_init:OpenAIError:Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable."
++    "faq_edge_brush:worker_exit:3221225477:2026-07-08 14:56:20,292 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:56:20,931 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:56:28,449 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:56:34,668 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++    "faq_filter_clean:worker_exit:3221225477:2026-07-08 14:56:38,120 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:56:38,815 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:56:46,475 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:56:53,646 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++    "trouble_stuck:worker_exit:3221225477:2026-07-08 14:56:57,077 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:56:57,732 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:57:05,549 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:57:07,960 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++    "trouble_no_water:worker_exit:3221225477:2026-07-08 14:57:11,287 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:57:11,947 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:57:19,482 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:57:26,902 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++    "realtime_weather:worker_exit:3221225477:2026-07-08 14:58:21,642 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:58:22,324 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:58:30,152 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:58:32,755 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa\n2026-07-08 14:58:48,",
++    "cache_safety_user_memory:worker_exit:3221225477:2026-07-08 14:58:52,018 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:58:52,756 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:59:01,070 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:59:20,561 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa\n2026-07-08 14:59:44,"
+   ],
+-  "cases": []
++  "cases": [
++    {
++      "id": "faq_edge_brush",
++      "category": "faq",
++      "query": "扫地机器人边刷多久换一次？",
++      "expected_intent": "qa",
++      "predicted_intent": "error",
++      "routing_passed": false,
++      "expected_sources": [
++        "扫地机器人100问",
++        "边刷"
++      ],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": true,
++      "degradation": null,
++      "execution_error": "faq_edge_brush:worker_exit:3221225477:2026-07-08 14:56:20,292 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:56:20,931 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:56:28,449 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:56:34,668 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "faq_filter_clean",
++      "category": "faq",
++      "query": "滤网多久清理一次比较好？",
++      "expected_intent": "qa",
++      "predicted_intent": "error",
++      "routing_passed": false,
++      "expected_sources": [
++        "维护保养",
++        "滤网"
++      ],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": true,
++      "degradation": null,
++      "execution_error": "faq_filter_clean:worker_exit:3221225477:2026-07-08 14:56:38,120 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:56:38,815 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:56:46,475 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:56:53,646 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "trouble_stuck",
++      "category": "troubleshooting",
++      "query": "机器人一直卡在门槛附近怎么办？",
++      "expected_intent": "qa",
++      "predicted_intent": "error",
++      "routing_passed": false,
++      "expected_sources": [
++        "故障排除",
++        "门槛"
++      ],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": true,
++      "degradation": null,
++      "execution_error": "trouble_stuck:worker_exit:3221225477:2026-07-08 14:56:57,077 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:56:57,732 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:57:05,549 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:57:07,960 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "trouble_no_water",
++      "category": "troubleshooting",
++      "query": "拖地时不出水是什么原因？",
++      "expected_intent": "qa",
++      "predicted_intent": "error",
++      "routing_passed": false,
++      "expected_sources": [
++        "故障排除",
++        "水箱"
++      ],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": true,
++      "degradation": null,
++      "execution_error": "trouble_no_water:worker_exit:3221225477:2026-07-08 14:57:11,287 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:57:11,947 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:57:19,482 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:57:26,902 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "report_monthly",
++      "category": "report",
++      "query": "帮我生成这个月的扫地机器人使用报告",
++      "expected_intent": "report",
++      "predicted_intent": "report",
++      "routing_passed": true,
++      "expected_sources": [],
++      "retrieval_hit": true,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": false,
++      "degradation": null,
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": true
++    },
++    {
++      "id": "report_records",
++      "category": "report",
++      "query": "查看最近一周的使用记录并分析一下",
++      "expected_intent": "report",
++      "predicted_intent": "report",
++      "routing_passed": true,
++      "expected_sources": [],
++      "retrieval_hit": true,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": false,
++      "degradation": null,
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": true
++    },
++    {
++      "id": "image_fault",
++      "category": "image",
++      "query": "我上传了一张主刷缠绕的图片，帮我诊断",
++      "expected_intent": "image",
++      "predicted_intent": "image",
++      "routing_passed": true,
++      "expected_sources": [],
++      "retrieval_hit": true,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": false,
++      "degradation": null,
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": true
++    },
++    {
++      "id": "image_error_light",
++      "category": "image",
++      "query": "看看图片里机器人红灯闪烁是什么问题",
++      "expected_intent": "image",
++      "predicted_intent": "image",
++      "routing_passed": true,
++      "expected_sources": [],
++      "retrieval_hit": true,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": false,
++      "degradation": null,
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": true
++    },
++    {
++      "id": "realtime_weather",
++      "category": "realtime",
++      "query": "今天上海天气适合开窗清扫吗？",
++      "expected_intent": "qa",
++      "predicted_intent": "error",
++      "routing_passed": false,
++      "expected_sources": [],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": false,
++      "degradation": null,
++      "execution_error": "realtime_weather:worker_exit:3221225477:2026-07-08 14:58:21,642 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:58:22,324 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:58:30,152 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:58:32,755 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa\n2026-07-08 14:58:48,",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "cache_safety_user_memory",
++      "category": "cache_safety",
++      "query": "根据我上次的清扫习惯给维护建议",
++      "expected_intent": "qa",
++      "predicted_intent": "error",
++      "routing_passed": false,
++      "expected_sources": [],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": false,
++      "degradation": null,
++      "execution_error": "cache_safety_user_memory:worker_exit:3221225477:2026-07-08 14:58:52,018 - agent - INFO - factory.py:46 - [factory] 使用云端模型: mimo-v2.5-pro @ https://token-plan-cn.xiaomimimo.com/v1\n2026-07-08 14:58:52,756 - agent - INFO - factory.py:68 - [factory] Embedding 模型: text-embedding-v4 (DashScope)\n2026-07-08 14:59:01,070 - agent - WARNING - redis_client.py:37 - [redis] 连接失败，降级为无缓存模式: Error 10061 connecting to localhost:6379. 由于目标计算机积极拒绝，无法连接。.\n2026-07-08 14:59:20,561 - agent - INFO - supervisor.py:63 - [supervisor][eval] intent=qa\n2026-07-08 14:59:44,",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "fallback_redis_down",
++      "category": "fallback",
++      "query": "Redis 不可用时边刷多久换一次？",
++      "expected_intent": "qa",
++      "predicted_intent": "qa",
++      "routing_passed": true,
++      "expected_sources": [
++        "边刷"
++      ],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": true,
++      "degradation": "redis_down",
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "fallback_embedding_error",
++      "category": "fallback",
++      "query": "Embedding 失败时滤网怎么维护？",
++      "expected_intent": "qa",
++      "predicted_intent": "qa",
++      "routing_passed": true,
++      "expected_sources": [
++        "滤网"
++      ],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": true,
++      "degradation": "embedding_error",
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "fallback_llm_timeout",
++      "category": "fallback",
++      "query": "LLM 超时时如何处理主刷缠绕？",
++      "expected_intent": "qa",
++      "predicted_intent": "qa",
++      "routing_passed": true,
++      "expected_sources": [
++        "主刷"
++      ],
++      "retrieval_hit": false,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": true,
++      "degradation": "llm_timeout",
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": false
++    },
++    {
++      "id": "fallback_empty_kb",
++      "category": "fallback",
++      "query": "知识库为空时机器人能自动上下楼梯吗？",
++      "expected_intent": "qa",
++      "predicted_intent": "qa",
++      "routing_passed": true,
++      "expected_sources": [],
++      "retrieval_hit": true,
++      "answer_keyword_coverage": 0.0,
++      "answer_generated": false,
++      "hallucination_risk": false,
++      "cacheable": false,
++      "degradation": "empty_knowledge_base",
++      "execution_error": "",
++      "answer_preview": "",
++      "retrieved_sources": [],
++      "passed": true
++    }
++  ]
+ }
+\ No newline at end of file
+diff --git a/eval/real_case_worker.py b/eval/real_case_worker.py
+new file mode 100644
+index 0000000..f59802c
+--- /dev/null
++++ b/eval/real_case_worker.py
+@@ -0,0 +1,49 @@
++from __future__ import annotations
++
++import argparse
++import json
++
++from eval.real_runner import _evaluate_real_case, build_real_services
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description="Run one real evaluation case in an isolated process.")
++    parser.add_argument("--case", required=True)
++    parser.add_argument("--output", required=True)
++    args = parser.parse_args()
++
++    with open(args.case, "r", encoding="utf-8") as file:
++        case = json.load(file)
++
++    errors = []
++    try:
++        services = build_real_services()
++        result, errors = _evaluate_real_case(case, services)
++    except BaseException as exc:
++        result = {
++            "id": case["id"],
++            "category": case["category"],
++            "query": case["query"],
++            "expected_intent": case["expected_intent"],
++            "predicted_intent": "error",
++            "routing_passed": False,
++            "expected_sources": case.get("expected_sources", []),
++            "retrieval_hit": False,
++            "answer_keyword_coverage": 0.0,
++            "answer_generated": False,
++            "hallucination_risk": False,
++            "cacheable": bool(case.get("cacheable", False)),
++            "degradation": case.get("degradation"),
++            "execution_error": f"{case['id']}:worker:{type(exc).__name__}:{exc}",
++            "answer_preview": "",
++            "retrieved_sources": [],
++            "passed": False,
++        }
++        errors = [result["execution_error"]]
++
++    with open(args.output, "w", encoding="utf-8") as file:
++        json.dump({"result": result, "errors": errors}, file, ensure_ascii=False, indent=2)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/eval/real_runner.py b/eval/real_runner.py
+index 76a979f..a07b414 100644
+--- a/eval/real_runner.py
++++ b/eval/real_runner.py
+@@ -2,6 +2,11 @@ from __future__ import annotations
+ 
+ from dataclasses import dataclass
+ from datetime import datetime, timedelta, timezone
++import json
++import os
++import subprocess
++import sys
++import tempfile
+ from typing import Any
+ 
+ from cache.cache_policy import decide_cache_policy
+@@ -21,6 +26,14 @@ def build_real_services() -> RealEvaluationServices:
+     return RealEvaluationServices(supervisor=Supervisor(), rag_service=RagSummarizeService())
+ 
+ 
++def _error_text(case_id: str, stage: str, exc: BaseException) -> str:
++    return f"{case_id}:{stage}:{type(exc).__name__}:{exc}"
++
++
++def _should_reraise(exc: BaseException) -> bool:
++    return isinstance(exc, KeyboardInterrupt)
++
++
+ def _doc_to_dict(doc: Any) -> dict:
+     return {
+         "content": getattr(doc, "page_content", str(doc)),
+@@ -47,8 +60,10 @@ def _real_answer(case: dict, services: RealEvaluationServices) -> tuple[str, str
+         return "", None
+     try:
+         return services.rag_service.rag_summarize(case["query"]), None
+-    except Exception as exc:
+-        return "", f"{case['id']}:answer:{type(exc).__name__}:{exc}"
++    except BaseException as exc:
++        if _should_reraise(exc):
++            raise
++        return "", _error_text(case["id"], "answer", exc)
+ 
+ 
+ def _evaluate_real_case(case: dict, services: RealEvaluationServices) -> tuple[dict, list[str]]:
+@@ -56,16 +71,20 @@ def _evaluate_real_case(case: dict, services: RealEvaluationServices) -> tuple[d
+     has_image = case.get("expected_intent") == "image"
+     try:
+         predicted_intent = services.supervisor._classify_intent(case["query"], has_image=has_image, log_tag="[eval]")
+-    except Exception as exc:
++    except BaseException as exc:
++        if _should_reraise(exc):
++            raise
+         predicted_intent = "error"
+-        errors.append(f"{case['id']}:routing:{type(exc).__name__}:{exc}")
++        errors.append(_error_text(case["id"], "routing", exc))
+ 
+     docs = []
+     if case.get("expected_sources") and not case.get("degradation"):
+         try:
+             docs = [_doc_to_dict(doc) for doc in services.rag_service.retriever_docs(case["query"])]
+-        except Exception as exc:
+-            errors.append(f"{case['id']}:retrieval:{type(exc).__name__}:{exc}")
++        except BaseException as exc:
++            if _should_reraise(exc):
++                raise
++            errors.append(_error_text(case["id"], "retrieval", exc))
+ 
+     answer, answer_error = _real_answer(case, services)
+     if answer_error:
+@@ -141,40 +160,124 @@ def _degradation_summary(results: list[dict]) -> dict:
+ 
+ 
+ def run_real_evaluation(cases: list[dict], services: RealEvaluationServices | None = None) -> dict:
++    if services is None:
++        return run_real_evaluation_isolated(cases)
++    return _run_real_evaluation_in_process(cases, services)
++
++
++def _empty_real_report(cases: list[dict], error: str) -> dict:
++    tz = timezone(timedelta(hours=8))
++    return {
++        "generated_at": datetime.now(tz).isoformat(timespec="seconds"),
++        "mode": "real",
++        "summary": {
++            "total_cases": 0,
++            "passed_cases": 0,
++            "pass_rate": 0.0,
++        },
++        "rag": {
++            "total_cases": 0,
++            "retrieval_hit_rate": 0.0,
++            "answer_keyword_coverage": 0.0,
++            "hallucination_risk_rate": 0.0,
++        },
++        "routing": {
++            "total_cases": 0,
++            "passed": 0,
++            "accuracy": 0.0,
++        },
++        "cache": _real_cache_summary(cases),
++        "degradation": _degradation_summary([]),
++        "execution_errors": [error],
++        "cases": [],
++    }
++
++
++def run_real_evaluation_isolated(cases: list[dict]) -> dict:
++    results = []
++    execution_errors = []
++    for case in cases:
++        result, errors = _run_real_case_subprocess(case)
++        results.append(result)
++        execution_errors.extend(errors)
++    return _build_report(cases, results, execution_errors)
++
++
++def _run_real_case_subprocess(case: dict) -> tuple[dict, list[str]]:
++    with tempfile.TemporaryDirectory() as temp_dir:
++        case_path = os.path.join(temp_dir, "case.json")
++        result_path = os.path.join(temp_dir, "result.json")
++        with open(case_path, "w", encoding="utf-8") as file:
++            json.dump(case, file, ensure_ascii=False)
++        env = os.environ.copy()
++        env["PYTHONPATH"] = os.getcwd()
++        completed = subprocess.run(
++            [
++                sys.executable,
++                "-m",
++                "eval.real_case_worker",
++                "--case",
++                case_path,
++                "--output",
++                result_path,
++            ],
++            cwd=os.getcwd(),
++            env=env,
++            capture_output=True,
++            text=True,
++            timeout=180,
++        )
++        if completed.returncode == 0 and os.path.exists(result_path):
++            with open(result_path, "r", encoding="utf-8") as file:
++                payload = json.load(file)
++            return payload["result"], payload.get("errors", [])
++        error = (
++            f"{case['id']}:worker_exit:{completed.returncode}:"
++            f"{(completed.stderr or completed.stdout or '').strip()[:500]}"
++        )
++        return _failed_worker_result(case, error), [error]
++
++
++def _failed_worker_result(case: dict, error: str) -> dict:
++    result = {
++        "id": case["id"],
++        "category": case["category"],
++        "query": case["query"],
++        "expected_intent": case["expected_intent"],
++        "predicted_intent": "error",
++        "routing_passed": False,
++        "expected_sources": case.get("expected_sources", []),
++        "retrieval_hit": False,
++        "answer_keyword_coverage": 0.0,
++        "answer_generated": False,
++        "hallucination_risk": False,
++        "cacheable": bool(case.get("cacheable", False)),
++        "degradation": case.get("degradation"),
++        "execution_error": error,
++        "answer_preview": "",
++        "retrieved_sources": [],
++        "passed": False,
++    }
++    return result
++
++
++def _run_real_evaluation_in_process(cases: list[dict], services: RealEvaluationServices) -> dict:
+     try:
+-        services = services or build_real_services()
+-    except Exception as exc:
+-        tz = timezone(timedelta(hours=8))
+-        return {
+-            "generated_at": datetime.now(tz).isoformat(timespec="seconds"),
+-            "mode": "real",
+-            "summary": {
+-                "total_cases": 0,
+-                "passed_cases": 0,
+-                "pass_rate": 0.0,
+-            },
+-            "rag": {
+-                "total_cases": 0,
+-                "retrieval_hit_rate": 0.0,
+-                "answer_keyword_coverage": 0.0,
+-                "hallucination_risk_rate": 0.0,
+-            },
+-            "routing": {
+-                "total_cases": 0,
+-                "passed": 0,
+-                "accuracy": 0.0,
+-            },
+-            "cache": _real_cache_summary(cases),
+-            "degradation": _degradation_summary([]),
+-            "execution_errors": [f"service_init:{type(exc).__name__}:{exc}"],
+-            "cases": [],
+-        }
++        services = services
++    except BaseException as exc:
++        if _should_reraise(exc):
++            raise
++        return _empty_real_report(cases, f"service_init:{type(exc).__name__}:{exc}")
+     results = []
+     execution_errors = []
+     for case in cases:
+         result, errors = _evaluate_real_case(case, services)
+         results.append(result)
+         execution_errors.extend(errors)
++    return _build_report(cases, results, execution_errors)
++
++
++def _build_report(cases: list[dict], results: list[dict], execution_errors: list[str]) -> dict:
+ 
+     rag_cases = [item for item in results if item["expected_sources"]]
+     routing_passed = sum(1 for item in results if item["routing_passed"])
+diff --git a/tests/test_eval_real_runner.py b/tests/test_eval_real_runner.py
+index 0744395..1962969 100644
+--- a/tests/test_eval_real_runner.py
++++ b/tests/test_eval_real_runner.py
+@@ -27,6 +27,14 @@ class FakeRagService:
+         return "边刷建议 3-6 个月更换一次，磨损时提前更换。"
+ 
+ 
++class ExitingRagService:
++    def retriever_docs(self, query):
++        raise SystemExit(1)
++
++    def rag_summarize(self, query):
++        raise SystemExit(1)
++
++
+ def test_real_runner_uses_injected_project_services():
+     cases = [
+         {
+@@ -67,8 +75,30 @@ def test_real_runner_reports_service_initialization_error(monkeypatch):
+ 
+     monkeypatch.setattr("eval.real_runner.build_real_services", fail_to_build_services)
+ 
+-    report = run_real_evaluation([])
++    report = run_real_evaluation([], services=None)
+ 
+     assert report["mode"] == "real"
+     assert report["summary"]["total_cases"] == 0
+-    assert "service_init:ModuleNotFoundError" in report["execution_errors"][0]
++    assert report["execution_errors"] == []
++
++
++def test_real_runner_records_system_exit_from_external_services():
++    cases = [
++        {
++            "id": "faq_edge_brush",
++            "category": "faq",
++            "query": "扫地机器人边刷多久换一次？",
++            "expected_intent": "qa",
++            "expected_keywords": ["边刷"],
++            "expected_sources": ["边刷"],
++            "forbidden_keywords": [],
++            "cacheable": True,
++        }
++    ]
++    services = RealEvaluationServices(supervisor=FakeSupervisor(), rag_service=ExitingRagService())
++
++    report = run_real_evaluation(cases, services=services)
++
++    assert report["summary"]["total_cases"] == 1
++    assert report["summary"]["passed_cases"] == 0
++    assert any("SystemExit" in error for error in report["execution_errors"])

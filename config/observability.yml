@@ -1,0 +1,15 @@
+enabled: true
+metrics_enabled: true
+tracing_enabled: false
+metrics_require_admin: false
+service_name: multimind-agent
+sample_rate: 1.0
+otlp_endpoint: ""
+currency: CNY
+model_pricing:
+  mimo-v2.5-pro:
+    input_per_1k: 0.0
+    output_per_1k: 0.0
+  text-embedding-v4:
+    input_per_1k: 0.0
+    output_per_1k: 0.0

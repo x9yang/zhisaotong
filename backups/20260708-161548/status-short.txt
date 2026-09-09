@@ -1,0 +1,6 @@
+M  data/eval/latest_real_report.json
+A  eval/real_case_worker.py
+M  eval/real_runner.py
+M  tests/test_eval_real_runner.py
+?? backups/
+?? docs/agent-harness-interview-guide.md

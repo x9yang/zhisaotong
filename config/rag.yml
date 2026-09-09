@@ -1,0 +1,16 @@
+# model_type: remote(云端) / local(本地微调模型)
+model_type: remote
+
+# 云端模型配置 (model_type=remote)
+chat_model_name: deepseek-v4-flash
+chat_api_base: https://api.deepseek.com
+chat_api_key: "${CHAT_API_KEY}"
+
+# Embedding 配置 (MiMo 不提供 embedding，沿用 DashScope)
+embedding_model_name: text-embedding-v4
+embedding_api_key: "${EMBEDDING_API_KEY}"
+
+# 本地模型配置 (model_type=local)
+local_base_model: E:/models/Qwen2.5-0.5B-Instruct
+local_lora_model: E:/models/qwen2.5-0.5b-react-lora
+local_device: cpu
